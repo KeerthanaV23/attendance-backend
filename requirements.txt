@@ -1,0 +1,9 @@
+Django>=5.0,<6
+djangorestframework
+django-cors-headers
+whitenoise
+dj-database-url
+gunicorn
+psycopg2-binary
+cloudinary
+django-cloudinary-storage

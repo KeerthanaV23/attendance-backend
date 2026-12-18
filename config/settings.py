@@ -8,11 +8,13 @@ DEBUG = os.environ.get("DEBUG") == "1"
 ALLOWED_HOSTS = ["*"]
 USE_CLOUDINARY = bool(os.environ.get("CLOUDINARY_URL"))
 
-INSTALLED_APPS = (["cloudinary_storage"] if USE_CLOUDINARY else []) + [
+# cloudinary_storage must stay AFTER staticfiles: placed before it, its collectstatic
+# override crashes on Django 5.1+ (STATICFILES_STORAGE was removed)
+INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
     "rest_framework", "rest_framework.authtoken", "corsheaders", "attendance",
-] + (["cloudinary"] if USE_CLOUDINARY else [])
+] + (["cloudinary_storage", "cloudinary"] if USE_CLOUDINARY else [])
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
